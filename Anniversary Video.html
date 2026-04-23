@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>3 Months — Jayesh & Ishita</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #0a0a0a; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; }
+  #root { position: fixed; inset: 0; }
+  * { box-sizing: border-box; }
+
+  /* Tweaks panel */
+  .tweaks-panel {
+    position: fixed;
+    right: 16px; bottom: 72px;
+    width: 360px;
+    max-height: 70vh;
+    background: #FBF3EC;
+    border: 1.5px solid #3A2329;
+    border-radius: 16px;
+    padding: 18px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    color: #3A2329;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .tweaks-panel h3 {
+    margin: 0 0 4px;
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: #B14A56;
+    font-weight: 700;
+  }
+  .tweaks-panel p {
+    margin: 0 0 14px;
+    font-size: 12px;
+    font-style: italic;
+    color: #6B4A52;
+    font-family: 'Playfair Display', serif;
+  }
+  .tweaks-panel .section {
+    border-top: 1px dashed #D96C75;
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+  .tweaks-panel .section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #B14A56;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .tweaks-panel label {
+    display: block;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6B4A52;
+    margin: 8px 0 3px;
+  }
+  .tweaks-panel input[type="text"],
+  .tweaks-panel textarea {
+    width: 100%;
+    padding: 6px 8px;
+    background: white;
+    border: 1px solid #E89B9D;
+    border-radius: 6px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13px;
+    color: #3A2329;
+    outline: none;
+    resize: vertical;
+  }
+  .tweaks-panel input[type="text"]:focus,
+  .tweaks-panel textarea:focus {
+    border-color: #B14A56;
+    box-shadow: 0 0 0 2px rgba(177,74,86,0.15);
+  }
+  .tweaks-panel .music-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #D96C75;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .tweaks-panel .music-btn:hover { background: #B14A56; }
+  .tweaks-panel .music-name {
+    font-size: 11px;
+    color: #6B4A52;
+    font-style: italic;
+    margin-top: 6px;
+    word-break: break-all;
+  }
+  .close-btn {
+    position: absolute; top: 12px; right: 14px;
+    width: 22px; height: 22px;
+    border: none; background: transparent;
+    color: #3A2329; font-size: 18px; cursor: pointer;
+    border-radius: 50%;
+  }
+  .close-btn:hover { background: rgba(0,0,0,0.08); }
+
+  /* Music chip (bottom left) */
+  .music-chip {
+    position: fixed;
+    left: 16px; bottom: 16px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 10px;
+    background: rgba(251, 243, 236, 0.95);
+    border: 1.5px solid #3A2329;
+    border-radius: 24px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13px;
+    color: #3A2329;
+    max-width: 320px;
+    font-style: italic;
+    cursor: pointer;
+  }
+  .music-chip .icon {
+    width: 26px; height: 26px;
+    background: #D96C75;
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="animations.jsx"></script>
+<script type="text/babel" src="illustrations.jsx"></script>
+<script type="text/babel" src="scenes.jsx"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // ── Editable copy (Tweaks-editable) ─────────────────────────────────
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "opener_date": "24 Jan 2026  ·  3 months",
+      "opener_title_big": "3 months",
+      "opener_sub": "with you, my Modak",
+      "alibaug_title": "that one day trip to Alibaug ",
+      "alibaug_sub": "the fort, the walk in the sea, the water sports, i miss it all",
+      "food_title": "bhoooook",
+      "food_sub": "eating sushi off my bicep to eating missal pav (IT WAS SO GOOD) i love eating with you \u003c3",
+      "crowds_title": "you held my hand",
+      "crowds_sub": "through every crowd, every shop, every street. i love when you pull me around shops its the best",
+      "callback_kicker": "and still, somehow, every few days...",
+      "callback_line": "\"I don't wanna talk to you\"",
+      "callback_punch": "and yet here I am, dying to talk to you even more every day",
+      "apology_big": "I am sorry",
+      "apology_text": "I am sorry I keep going away on evenings, I am sorry I wasn't there for you so many times, but I promise I love you so much I'd leave anything for you. I am sorry sometimes I say very mean and rude things but I'll come home and say sorry with lilies for you. always.",
+      "sl_stamp": "Next · Sri Lanka",
+      "sl_title": "and now Sri Lanka",
+      "sl_sub": "chilling on a beach, in a whole new country, just us >.\u003c",
+      "finale_big": "Happy 3 months",
+      "finale_names": "Ishita & Jayesh",
+      "finale_sign": "— yours, always · 24.01.26"
+    }/*EDITMODE-END*/;
+
+    const SCENES = [
+      { name: 'opener',   dur: 5,  Comp: SceneOpener },
+      { name: 'alibaug',  dur: 6,  Comp: SceneAlibaug },
+      { name: 'food',     dur: 5.5, Comp: SceneFood },
+      { name: 'crowds',   dur: 5.5, Comp: SceneCrowds },
+      { name: 'callback', dur: 5.5, Comp: SceneCallback },
+      { name: 'apology',  dur: 6.5, Comp: SceneApology },
+      { name: 'srilanka', dur: 6,  Comp: SceneSriLanka },
+      { name: 'finale',   dur: 6.5, Comp: SceneFinale },
+    ];
+    // Compute cumulative start times
+    let _cum = 0;
+    const SCENE_WINDOWS = SCENES.map(s => {
+      const start = _cum;
+      _cum += s.dur;
+      return { ...s, start, end: _cum };
+    });
+    const TOTAL_DURATION = _cum; // ~46 seconds
+
+    function App() {
+      const [copy, setCopy] = React.useState(TWEAK_DEFAULTS);
+      const [tweaksOpen, setTweaksOpen] = React.useState(false);
+      const [musicUrl, setMusicUrl] = React.useState(null);
+      const [musicName, setMusicName] = React.useState('add your song');
+      const [musicPlaying, setMusicPlaying] = React.useState(false);
+      const audioRef = React.useRef(null);
+      const fileInputRef = React.useRef(null);
+
+      // Tweaks protocol
+      React.useEffect(() => {
+        const handler = (e) => {
+          if (!e.data) return;
+          if (e.data.type === '__activate_edit_mode') setTweaksOpen(true);
+          else if (e.data.type === '__deactivate_edit_mode') setTweaksOpen(false);
+        };
+        window.addEventListener('message', handler);
+        try {
+          window.parent.postMessage({type: '__edit_mode_available'}, '*');
+        } catch {}
+        return () => window.removeEventListener('message', handler);
+      }, []);
+
+      const updateField = (key, value) => {
+        const edits = { [key]: value };
+        setCopy(prev => ({ ...prev, ...edits }));
+        try {
+          window.parent.postMessage({type: '__edit_mode_set_keys', edits}, '*');
+        } catch {}
+      };
+
+      const onMusicUpload = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        setMusicUrl(url);
+        setMusicName(file.name);
+        if (audioRef.current) {
+          audioRef.current.src = url;
+          audioRef.current.play().then(() => setMusicPlaying(true)).catch(()=>{});
+        }
+      };
+
+      const toggleMusic = () => {
+        if (!audioRef.current || !musicUrl) return;
+        if (audioRef.current.paused) {
+          audioRef.current.play().then(() => setMusicPlaying(true)).catch(()=>{});
+        } else {
+          audioRef.current.pause();
+          setMusicPlaying(false);
+        }
+      };
+
+      return (
+        <>
+          <Stage
+            width={1920}
+            height={1080}
+            duration={TOTAL_DURATION}
+            background="#FBF3EC"
+            persistKey="anniversary-video"
+          >
+            {SCENE_WINDOWS.map(s => {
+              const C = s.Comp;
+              return <C key={s.name} start={s.start} end={s.end} C={copy}/>;
+            })}
+          </Stage>
+
+          {/* Music chip - bottom-left */}
+          <div className="music-chip" onClick={musicUrl ? toggleMusic : () => fileInputRef.current?.click()}>
+            <div className="icon">
+              {musicPlaying ? (
+                <svg width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="2" width="3" height="10" fill="white"/><rect x="8" y="2" width="3" height="10" fill="white"/></svg>
+              ) : (
+                <svg width="10" height="10" viewBox="0 0 14 14"><path d="M3 2l9 5-9 5z" fill="white"/></svg>
+              )}
+            </div>
+            <span>♪ {musicName}</span>
+          </div>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="audio/*"
+            onChange={onMusicUpload}
+            style={{ display: 'none' }}
+          />
+          <audio ref={audioRef} loop/>
+
+          {/* Tweaks panel */}
+          {tweaksOpen && (
+            <div className="tweaks-panel">
+              <button className="close-btn" onClick={() => {
+                setTweaksOpen(false);
+                try { window.parent.postMessage({type: '__edit_mode_toggle_off'}, '*'); } catch {}
+              }}>×</button>
+              <h3>Tweaks</h3>
+              <p>edit every word, add your song</p>
+
+              <div className="section">
+                <div className="section-title">♪ soundtrack</div>
+                <button className="music-btn" onClick={() => fileInputRef.current?.click()}>
+                  {musicUrl ? 'change song' : 'upload song'}
+                </button>
+                {musicUrl && (
+                  <button className="music-btn" onClick={toggleMusic} style={{marginLeft: 8, background: '#6B4A52'}}>
+                    {musicPlaying ? 'pause' : 'play'}
+                  </button>
+                )}
+                <div className="music-name">{musicName}</div>
+              </div>
+
+              {[
+                { title: 'opener', fields: [
+                  ['opener_date', 'date line', false],
+                  ['opener_title_big', 'big handwritten', false],
+                  ['opener_sub', 'subtitle', false],
+                ]},
+                { title: 'alibaug', fields: [
+                  ['alibaug_title', 'title', false],
+                  ['alibaug_sub', 'subtitle', true],
+                ]},
+                { title: 'the food', fields: [
+                  ['food_title', 'title', false],
+                  ['food_sub', 'subtitle', true],
+                ]},
+                { title: 'crowds', fields: [
+                  ['crowds_title', 'title', false],
+                  ['crowds_sub', 'subtitle', true],
+                ]},
+                { title: 'her line', fields: [
+                  ['callback_kicker', 'kicker', false],
+                  ['callback_line', 'her quote', false],
+                  ['callback_punch', 'your reply', true],
+                ]},
+                { title: 'the sorry', fields: [
+                  ['apology_big', 'big word', false],
+                  ['apology_text', 'apology text', true],
+                ]},
+                { title: 'sri lanka', fields: [
+                  ['sl_stamp', 'stamp', false],
+                  ['sl_title', 'title', false],
+                  ['sl_sub', 'subtitle', false],
+                ]},
+                { title: 'finale', fields: [
+                  ['finale_big', 'big title', false],
+                  ['finale_names', 'names line', false],
+                  ['finale_sign', 'signature', false],
+                ]},
+              ].map(sec => (
+                <div className="section" key={sec.title}>
+                  <div className="section-title">{sec.title}</div>
+                  {sec.fields.map(([key, label, multiline]) => (
+                    <div key={key}>
+                      <label>{label}</label>
+                      {multiline ? (
+                        <textarea rows={3} value={copy[key]} onChange={e => updateField(key, e.target.value)}/>
+                      ) : (
+                        <input type="text" value={copy[key]} onChange={e => updateField(key, e.target.value)}/>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>
